@@ -21,29 +21,38 @@ export default function App() {
     }
   };
 
-  const renderItem = ({ item }: { item: Todo }) => (
-  <TouchableOpacity
-    style={[styles.todoItem, item.completed && styles.todoItemCompleted]}
-    onPress={() => toggleTodo(item.id)}
-    onLongPress={() => removeTodo(item.id)}
-  >
-    <View style={{ justifyContent: 'center' }}>
-      <Text style={[styles.todoText, item.completed && styles.todoTextCompleted]}>
-        {item.text}
-      </Text>
-      {item.completed && (
-        <View
-          style={{
-            position: 'absolute',
-            left: 0,
-            right: 0,
-            height: 2,
-            backgroundColor: '#555555',
-          }}
-        />
-      )}
-    </View>
-  </TouchableOpacity>
+const renderItem = ({ item }: { item: Todo }) => (
+  <View style={[styles.todoItem, item.completed && styles.todoItemCompleted]}>
+    <TouchableOpacity
+      style={styles.todoTextArea}
+      onPress={() => toggleTodo(item.id)}
+      onLongPress={() => removeTodo(item.id)}
+    >
+      <View style={{ justifyContent: 'center' }}>
+        <Text style={[styles.todoText, item.completed && styles.todoTextCompleted]}>
+          {item.text}
+        </Text>
+        {item.completed && (
+          <View
+            style={{
+              position: 'absolute',
+              left: 0,
+              right: 0,
+              height: 2,
+              backgroundColor: '#555555',
+            }}
+          />
+        )}
+      </View>
+    </TouchableOpacity>
+
+    <TouchableOpacity
+      style={styles.deleteButton}
+      onPress={() => removeTodo(item.id)}
+    >
+      <Text style={styles.deleteButtonText}>✕</Text>
+    </TouchableOpacity>
+  </View>
 );
 
 
@@ -121,9 +130,13 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   todoItem: {
-    backgroundColor: '#FFFFFF',
-    padding: 16,
-    borderRadius: 6,
+  flexDirection: 'row',
+  alignItems: 'center',
+  justifyContent: 'space-between',
+  backgroundColor: '#FFFFFF',
+  paddingVertical: 12,
+  paddingHorizontal: 16,
+  borderRadius: 6,
   },
   todoItemCompleted: {
     backgroundColor: '#EAECEF',
@@ -137,4 +150,23 @@ const styles = StyleSheet.create({
     textDecorationStyle: 'solid',
     color: '#888888',
   },
+
+  todoTextArea: {
+    flex: 1,
+    paddingVertical: 4,
+    marginRight: 12,
+  },
+
+  deleteButton: {
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    borderRadius: 4,
+    backgroundColor: '#FF4D4F',
+  },
+  deleteButtonText: {
+    color: '#FFFFFF',
+    fontSize: 14,
+    fontWeight: 'bold',
+  },
+
 });
