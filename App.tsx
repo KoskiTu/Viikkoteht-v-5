@@ -23,30 +23,29 @@ export default function App() {
 
   const renderItem = ({ item }: { item: Todo }) => (
   <TouchableOpacity
-    style={[styles.todoItem, item.completed && { backgroundColor: '#FF4BFA' }]}
-    onPress={() => {
-      console.log('ENNE:', item.id, item.completed);
-      toggleTodo(item.id);
-    }}
+    style={[styles.todoItem, item.completed && styles.todoItemCompleted]}
+    onPress={() => toggleTodo(item.id)}
     onLongPress={() => removeTodo(item.id)}
   >
-    <Text style={[styles.todoText, item.completed && { color: '#FFFFFF', textDecorationLine: 'line-through' }]}>
-      {item.text} {item.completed ? 'DONE' : 'OPEN'}
-    </Text>
-  </TouchableOpacity>
-);
-
-  /*const renderItem = ({ item }: { item: Todo }) => (
-    <TouchableOpacity
-      style={[styles.todoItem, item.completed && styles.todoItemCompleted]}
-      onPress={() => toggleTodo(item.id)}
-      onLongPress={() => removeTodo(item.id)}
-    >
+    <View style={{ justifyContent: 'center' }}>
       <Text style={[styles.todoText, item.completed && styles.todoTextCompleted]}>
         {item.text}
       </Text>
-    </TouchableOpacity>
-  );*/
+      {item.completed && (
+        <View
+          style={{
+            position: 'absolute',
+            left: 0,
+            right: 0,
+            height: 2,
+            backgroundColor: '#555555',
+          }}
+        />
+      )}
+    </View>
+  </TouchableOpacity>
+);
+
 
   return (
     <SafeAreaView style={styles.container}>
